@@ -29,9 +29,9 @@ def main():
     for tag in git("tag", "--list", "v*").stdout.split():
         if git("cat-file", "-e", f"{tag}:{relative}").returncode == 0:
             print(
-                f"Refusé : {relative} fait partie de l'étiquette {tag}. "
-                "Une migration livrée ne se modifie jamais (CLAUDE.md, devoir 2 §4). "
-                "Écris une nouvelle migration à la place.",
+                f"Refused: {relative} is part of tag {tag}. "
+                "A shipped migration is never modified (CLAUDE.md; assignment 2, section 4). "
+                "Write a new migration instead.",
                 file=sys.stderr,
             )
             return 2

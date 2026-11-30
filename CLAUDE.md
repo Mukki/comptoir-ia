@@ -1,45 +1,45 @@
-# Le Comptoir — consignes pour l'agent
+# Le Comptoir — instructions for the agent
 
-Application Django de carte de fidélité pour un café (cours 8INF228, UQAC). Le projet grandit devoir après devoir : les énoncés sont dans `docs/enonces/` (`devoir1.md`, `devoir2.md`, `devoir3.md`). **L'énoncé du devoir en cours est la seule source des exigences.**
+A Django loyalty-card application for a coffee shop (course 8INF228, UQAC). The project grows assignment after assignment: the assignment statements are in `docs/assignments/` (`assignment1.md`, `assignment2.md`, `assignment3.md` — written in French). **The statement of the current assignment is the only source of requirements.**
 
-## Façon de travailler
+## How we work
 
-- **Les besoins d'abord, le plan ensuite, le code en dernier.** Pour chaque devoir : lister les exigences, les zones grises et les questions ; attendre mes décisions ; proposer un plan par petites étapes ; attendre mon accord.
-- **Ne tranche jamais une zone grise toi-même.** Présente 2 ou 3 options avec ce que chacune coûte, puis demande. Mes décisions vont dans un ADR (`docs/adr/`, gabarit de Nygard), jamais seulement dans le code.
-- **Rien de ce qui n'est pas demandé.** Pas de paiement (jamais), pas d'API, pas d'application supplémentaire, pas de dépendance nouvelle sans me le demander. Si une idée te semble utile, propose-la et explique ce qu'elle coûte.
-- **Petites étapes.** Une étape = un changement cohérent + ses tests + un commit.
-- **Prouve, n'affirme pas.** « Ça marche » veut dire : tu as lancé la commande et tu montres la sortie.
+- **Requirements first, then the plan, code last.** For each assignment: list the requirements, the grey areas and your questions; wait for my decisions; propose a plan in small steps; wait for my approval.
+- **Never settle a grey area yourself.** Present 2 or 3 options with what each one costs, then ask. My decisions go into an ADR (`docs/adr/`, Nygard template), never only into the code.
+- **Nothing that was not asked for.** No payments (ever), no API, no extra Django app, no new dependency without asking me. If an idea seems useful, propose it and explain what it costs.
+- **Small steps.** One step = one coherent change + its tests + one commit.
+- **Prove it, don't claim it.** "It works" means: you ran the command and you show the output.
 
 ## Architecture
 
-- Une seule application Django : `loyalty`. Les vues sont minces ; **les règles d'affaires vivent dans `loyalty/services.py`** (couche de services). Les gabarits n'en contiennent aucune.
-- Les permissions sont vérifiées **côté serveur**, jamais seulement dans l'affichage.
-- Configuration **par variables d'environnement** (`.env.example` documente chacune). Aucun secret dans le dépôt, jamais.
+- A single Django app: `loyalty`. Views are thin; **business rules live in `loyalty/services.py`** (service layer). Templates contain none.
+- Permissions are checked **server-side**, never only in what is displayed.
+- Configuration comes **from environment variables** (`.env.example` documents each one). No secret in the repository, ever.
 
-## Code
+## Code and documentation
 
-- Python 3.13, Django, dépendances gérées avec **uv** (`pyproject.toml`, `uv.lock`).
-- Code, identifiants et commentaires de code **en anglais** ; documentation et messages à l'utilisateur **en français**.
-- Formatage et analyse : `uv run ruff format .` puis `uv run ruff check .`.
+- Python 3.13, Django, dependencies managed with **uv** (`pyproject.toml`, `uv.lock`).
+- **Everything in English**: code, identifiers, comments, commit messages, README, ADRs and all documentation. The user interface shown to the café staff is in French.
+- Formatting and linting: `uv run ruff format .` then `uv run ruff check .`.
 
-## Tests et définition de « terminé »
+## Tests and definition of done
 
-- Tests avec **pytest** et pytest-django : `uv run pytest`. Chaque règle d'affaires et chaque zone grise tranchée a son test.
-- **Ne modifie jamais un test existant pour le faire passer** sans me le dire et m'expliquer pourquoi la règle a changé.
-- Une étape est terminée quand : `uv run pytest` passe, `uv run python manage.py makemigrations --check --dry-run` ne trouve rien, et ruff ne signale rien.
+- Tests with **pytest** and pytest-django: `uv run pytest`. Every business rule and every settled grey area has its test.
+- **Never change an existing test to make it pass** without telling me and explaining why the rule changed.
+- A step is done when: `uv run pytest` passes, `uv run python manage.py makemigrations --check --dry-run` finds nothing, and ruff reports nothing.
 
-## Base de données et migrations
+## Database and migrations
 
-- **Ne modifie ni ne supprime jamais une migration déjà livrée** (présente dans une étiquette `v*`). Pour changer le schéma : une nouvelle migration. Pour transformer les données : une migration de données.
-- Après chaque changement de modèle, vérifie qu'une base de la version précédente se met à jour **sans perte** (commande `balances` à partir du devoir 2).
+- **Never modify or delete a migration that has already shipped** (present in a `v*` tag). To change the schema: a new migration. To transform data: a data migration.
+- After every model change, check that a database from the previous version upgrades **without data loss** (the `balances` command, from assignment 2 on).
 
-## Git et GitHub
+## Git and GitHub
 
-- Commits courts, messages en français, à l'impératif.
-- **Les étiquettes (`v1.0.0`…) et les fusions dans `main` sont faites par moi.** Ne pousse pas sur `main` ; travaille sur une branche et ouvre une *pull request* avec `gh` quand je le demande.
+- Short commits, imperative mood, in English.
+- **Tags (`v1.0.0`…) and merges into the base branch are mine.** Work on a branch and open a pull request with `gh` when I ask.
 
-## Documentation à tenir à jour
+## Documentation to keep up to date
 
-- `README.md` : installation à suivre **à la lettre** sur une machine propre, comptes de démonstration, commande des tests.
-- `docs/conception.md` : modèle de domaine, décisions, et la section « Ce que nous savons fragile ».
-- `AI-USAGE.md` : une section par devoir — ce que l'IA a produit, ce que j'ai **refusé ou corrigé**, et pourquoi.
+- `README.md`: installation steps that work **to the letter** on a clean machine, demo accounts, the test command.
+- `docs/design.md`: domain model, decisions with links to the ADRs, and a "Known weaknesses" section.
+- `AI-USAGE.md`: one section per assignment — what the AI produced, what I **rejected or corrected**, and why.
