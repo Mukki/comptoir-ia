@@ -28,4 +28,18 @@ by the AI.
   commits; left as-is rather than amended, since amending a commit without
   being explicitly asked to is against this project's git safety rules.
   All commit messages from that point on are in English.
+- The project owner followed `README.md`'s install steps to the letter
+  (including `cp .env.example .env`) and hit `ImproperlyConfigured: The
+  SECRET_KEY setting must not be empty.` on first page load. Root cause:
+  `.env.example` deliberately leaves `DJANGO_SECRET_KEY` blank, but
+  `python-dotenv` sets a blank line to an empty string rather than leaving
+  the variable unset, and `os.environ.get(name, default)` only falls back
+  when the key is absent — not when it's present but empty. So the blank
+  value stuck instead of using the built-in local-dev default. Fixed by
+  adding `config/env.py`'s `env_or_default()`, which falls back on both
+  "absent" and "empty", with a regression test
+  (`config/tests/test_env.py`) covering exactly this case. Reproduced the
+  original failure against the project owner's own `.env` before fixing
+  it, and confirmed the fix against the same file, without ever reading or
+  printing its contents.
 - (To be completed by the project owner as review happens.)

@@ -15,6 +15,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from config.env import env_or_default
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -26,12 +28,18 @@ load_dotenv(BASE_DIR.parent / ".env")
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # The default below is only safe for local development; override it via .env for any other use.
-SECRET_KEY = os.environ.get(
+# .env.example deliberately leaves this blank, and python-dotenv sets a
+# blank value to "" rather than leaving it unset, so the fallback has to
+# treat "" the same as absent (env_or_default), not just use .get()'s own
+# default-on-missing-key behaviour.
+SECRET_KEY = env_or_default(
     "DJANGO_SECRET_KEY",
     "django-insecure-scyrx@c%r3f!t-&#5o5j1-3v3v_$p*2vm65h*3(v$+tg9pn+yr",
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
+# .env.example always gives this a non-empty value ("True"), so it isn't
+# exposed to the blank-vs-unset issue SECRET_KEY has above.
 DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
 
 ALLOWED_HOSTS = [
