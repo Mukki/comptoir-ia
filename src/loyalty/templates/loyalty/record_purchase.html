@@ -1,0 +1,22 @@
+{% extends "loyalty/base.html" %}
+{% block content %}
+<h1>{{ customer.display_name|default:customer.phone_number }}</h1>
+<p>{{ customer.phone_number }}</p>
+
+<ul>
+    <li>Progression vers le prochain café gratuit : {{ summary.stamp_progress }}/10</li>
+    <li>Cafés gratuits disponibles : {{ summary.available_reward_count }}</li>
+    <li>Crédits de carte prépayée disponibles : {{ summary.available_card_count }}</li>
+</ul>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="action" value="stamp">Enregistrer un achat payé</button>
+    {% if summary.available_reward_count or summary.available_card_count %}
+    <button type="submit" name="action" value="credit">Utiliser un café offert / carte</button>
+    {% endif %}
+    <button type="submit" name="action" value="issue_card">Vendre une carte prépayée (11 cafés)</button>
+</form>
+
+<p><a href="{% url 'loyalty:find_or_create_customer' %}">Nouvelle recherche</a></p>
+{% endblock %}

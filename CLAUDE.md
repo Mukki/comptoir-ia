@@ -26,7 +26,7 @@ A Django loyalty-card application for a coffee shop (course 8INF228, UQAC). The 
 
 - Tests with **pytest** and pytest-django: `uv run pytest`. Every business rule and every settled grey area has its test.
 - **Never change an existing test to make it pass** without telling me and explaining why the rule changed.
-- A step is done when: `uv run pytest` passes, `uv run python manage.py makemigrations --check --dry-run` finds nothing, and ruff reports nothing.
+- A step is done when: `uv run pytest` passes, `uv run python src/manage.py makemigrations --check --dry-run` finds nothing, and ruff reports nothing.
 
 ## Database and migrations
 
@@ -41,5 +41,5 @@ A Django loyalty-card application for a coffee shop (course 8INF228, UQAC). The 
 ## Documentation to keep up to date
 
 - `README.md`: installation steps that work **to the letter** on a clean machine, demo accounts, the test command.
-- `docs/design.md`: domain model, decisions with links to the ADRs, and a "Known weaknesses" section.
+- `docs/conception.md`: domain model, decisions with links to the ADRs, and a "Known weaknesses" section.
 - `AI-USAGE.md`: one section per assignment — what the AI produced, what I **rejected or corrected**, and why.

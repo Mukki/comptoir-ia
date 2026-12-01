@@ -18,7 +18,11 @@ def main():
     data = json.load(sys.stdin)
     file_path = (data.get("tool_input") or {}).get("file_path", "")
     path = Path(file_path)
-    if path.parent.name != "migrations" or path.suffix != ".py" or path.name == "__init__.py":
+    if (
+        path.parent.name != "migrations"
+        or path.suffix != ".py"
+        or path.name == "__init__.py"
+    ):
         return 0
 
     root = git("rev-parse", "--show-toplevel").stdout.strip()
