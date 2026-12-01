@@ -7,9 +7,10 @@ from datetime import datetime
 
 from django.db import transaction
 
-from loyalty.models import CreditEntry, Customer, Purchase
+from loyalty.models import CreditEntry, Customer, PrepaidCardIssuance, Purchase
 
 STAMPS_PER_REWARD = 10
+DEFAULT_PREPAID_CARD_CREDITS = 11
 
 
 def normalize_phone_number(raw: str) -> str:
@@ -57,3 +58,21 @@ def register_stamp_purchase(
                 customer=customer, origin=CreditEntry.Origin.REWARD
             )
         return StampPurchaseResult(purchase=purchase, reward_granted=reward_granted)
+
+
+def issue_prepaid_card(
+    customer: Customer, *, credits_included: int = DEFAULT_PREPAID_CARD_CREDITS
+) -> PrepaidCardIssuance:
+    """Sell a prepaid card: credits_included coffees already paid for,
+    tracked as one issuance so usage can be reported per card (ADR 0001)."""
+    with transaction.atomic():
+        issuance = PrepaidCardIssuance.objects.create(
+            customer=customer, credits_included=credits_included
+        )
+        CreditEntry.objects.bulk_create(
+            CreditEntry(
+                customer=customer, origin=CreditEntry.Origin.CARD, issuance=issuance
+            )
+            for _ in range(credits_included)
+        )
+        return issuance
