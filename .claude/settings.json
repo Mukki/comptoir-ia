@@ -13,7 +13,6 @@
       "Bash(docker compose *)"
     ],
     "ask": [
-      "Bash(uv add *)",
       "Bash(git push *)",
       "Bash(gh pr *)"
     ],
